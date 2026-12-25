@@ -7,7 +7,38 @@
 //   - <form onSubmit={...}> เรียก e.preventDefault() ก่อน แล้วเรียก onAdd(name)
 //     ได้ true (เพิ่มสำเร็จ) จึงล้างช่อง
 //   - ปุ่มส่งฟอร์มชื่อ "เพิ่ม"
+import { useState } from "react";
+import type { FormEvent } from "react";
 
-export function AddForm() {
-  return null;
+interface AddFormProps {
+  onAdd: (name: string) => boolean;
+}
+
+export function AddForm({ onAdd }: AddFormProps) {
+  const [name, setName] = useState("");
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const added = onAdd(name);
+
+    if (added) {
+      setName("");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>
+        ชื่ออุปกรณ์
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </label>
+
+      <button type="submit">เพิ่ม</button>
+    </form>
+  );
 }
